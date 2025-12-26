@@ -1,0 +1,187 @@
+<html lang="">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://gsports.gitam.edu/assets/css/bootstrap.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://gsports.gitam.edu/assets/font-awesome/css/font-awesome.min.css">
+
+    <title>Reservation Information</title>
+    <style type="text/css">
+        body {
+            font-size: 14px;
+            font-family: "Trebuchet MS", sans-serif;
+            background: #e7e7e7;
+        }
+
+        #print-table {
+            margin: 0 auto;
+            width: 800px;
+            background: #fff;
+            padding: 20px;
+        }
+
+        table {
+            margin: 0 auto;
+        }
+
+        table th {
+            font-weight: bold;
+            text-align: left;
+            width: 25%;
+        }
+
+        table td {
+            width: 75%;
+        }
+
+        .user-img {
+            width: 75px;
+        }
+
+        .head-title {
+            font-weight: 900;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container-fluid">
+        <div class="row">
+
+            <div class="col-md-4 col-md-offset-4">
+
+                <div id="print-tables" class="panel panel-default">
+                    <div class="panel-body" style="padding:50px" id="print-pdf">
+                        <div class=""><a href="javascript:window.history.back(0);"><i class="fa fa-arrow-left"></i> Back</a></div><br>
+                        <div class="logo text-center">
+                            <img src="https://cdn.gitam.edu/images/logo/gitam-new-logo.png" class="gitam-logo-1" height="50">
+                            <h2 class="head-title">Reservation information</h2>
+                        </div>
+                        <table class="m17 jb jb1 table table-bordered" style="width:100% !important">
+                            <tbody>
+                                <tr>
+                                    <th>Ref. number</th>
+                                    <td>
+                                        <b>20250703994916</b>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Stadium</th>
+                                    <td>
+                                        Fitness &amp; Performance Centre
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Playground</th>
+                                    <td>
+                                        Fitness &amp; Performance Centre
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Court</th>
+                                    <td>
+                                        room 1
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Gym-goer(s) / Player</th>
+                                    <td>
+                                        <img src="https://doeresults.gitam.edu/photo/img.aspx?id=2023008176" class="user-img"> MATTAPARTHI NIHAL SRI KRISHNA
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Department</th>
+                                    <td>
+                                        CSE
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Campus</th>
+                                    <td>
+                                        GIT, Visakhapatnam
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Mobile</th>
+                                    <td>
+                                        9010482279
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>E-mail</th>
+                                    <td>
+                                        nmattapa2@gitam.in
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Booking date</th>
+                                    <td>
+                                        <b id="booking-date">12-Mar-2025</b> <!-- This will be updated dynamically -->
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Booking slot</th>
+                                    <td>
+                                        <b class="text-success">06:00 AM to 07:00 AM</b>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th>Amount</th>
+                                    <td>FREE</td>
+                                </tr>
+
+                                <tr>
+                                    <th>Status</th>
+                                    <td>
+                                        <b><b class="text-success font-weight-bold">Approved</b></b>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Remarks</th>
+                                    <td>
+                                        <b>Approved</b>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Function to format the date in 'dd-mmm-yyyy' format
+        function formatDate(date) {
+    if (!(date instanceof Date) || isNaN(date)) {
+        throw new Error("Invalid Date");
+    }
+
+    const options = { year: 'numeric', month: 'short', day: '2-digit' };
+    return new Intl.DateTimeFormat('en-GB', options)
+        .format(date)
+        .replace(/ /g, '-'); 
+}
+
+// Example usage
+console.log(formatDate(new Date())); 
+
+
+        // Function to update the booking date
+        function updateBookingDate() {
+            const currentDate = new Date();
+            const formattedDate = formatDate(currentDate);
+            document.getElementById('booking-date').textContent = formattedDate; 
+        }
+
+        // Call the function to update the booking date when the page loads
+        window.onload = updateBookingDate;
+    </script>
+
+</body>
+</html>
+
